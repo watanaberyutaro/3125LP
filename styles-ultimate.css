@@ -1,0 +1,725 @@
+/* ================================================
+   究極のデザインシステム - Ultimate LP Design
+   ================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 統一感のある洗練されたカラーシステム */
+:root {
+    /* メインカラーパレット - Deep Ocean Theme */
+    --primary-50: #e6f3ff;
+    --primary-100: #bae0ff;
+    --primary-200: #8cccff;
+    --primary-300: #5eb8ff;
+    --primary-400: #3aa8ff;
+    --primary-500: #1a99ff;
+    --primary-600: #0085f2;
+    --primary-700: #006ecc;
+    --primary-800: #0057a6;
+    --primary-900: #003d75;
+    
+    /* セカンダリカラー - Aurora Green */
+    --secondary-50: #e8faf5;
+    --secondary-100: #c3f2e4;
+    --secondary-200: #9dead3;
+    --secondary-300: #77e2c2;
+    --secondary-400: #5bddb5;
+    --secondary-500: #40d8a8;
+    --secondary-600: #2bc492;
+    --secondary-700: #20a77d;
+    --secondary-800: #168a67;
+    --secondary-900: #0d6147;
+    
+    /* アクセントカラー - Sunset Glow */
+    --accent-50: #fff8e6;
+    --accent-100: #ffecb3;
+    --accent-200: #ffe080;
+    --accent-300: #ffd54d;
+    --accent-400: #ffca28;
+    --accent-500: #ffc107;
+    --accent-600: #ffb300;
+    --accent-700: #ff9800;
+    --accent-800: #ff6f00;
+    --accent-900: #ff5722;
+    
+    /* ニュートラルカラー */
+    --neutral-50: #f8fafc;
+    --neutral-100: #f1f5f9;
+    --neutral-200: #e2e8f0;
+    --neutral-300: #cbd5e1;
+    --neutral-400: #94a3b8;
+    --neutral-500: #64748b;
+    --neutral-600: #475569;
+    --neutral-700: #334155;
+    --neutral-800: #1e293b;
+    --neutral-900: #0f172a;
+    
+    /* 特殊効果用カラー */
+    --glow-primary: rgba(26, 153, 255, 0.6);
+    --glow-secondary: rgba(64, 216, 168, 0.6);
+    --glow-accent: rgba(255, 193, 7, 0.6);
+    
+    /* グラデーション定義 */
+    --gradient-primary: linear-gradient(135deg, var(--primary-400) 0%, var(--primary-700) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary-400) 0%, var(--secondary-700) 100%);
+    --gradient-accent: linear-gradient(135deg, var(--accent-400) 0%, var(--accent-700) 100%);
+    --gradient-premium: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #f093fb 100%);
+    --gradient-mesh: linear-gradient(135deg, 
+        var(--primary-400) 0%, 
+        var(--secondary-400) 25%, 
+        var(--accent-400) 50%, 
+        var(--primary-600) 75%, 
+        var(--secondary-600) 100%);
+    
+    /* シャドウシステム */
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.15);
+    --shadow-2xl: 0 24px 64px rgba(0, 0, 0, 0.2);
+    --shadow-glow: 0 0 40px var(--glow-primary);
+    --shadow-neumorphic: 20px 20px 60px #d1d9e6, -20px -20px 60px #ffffff;
+    
+    /* アニメーション */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slower: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --neutral-50: #0f172a;
+        --neutral-900: #f8fafc;
+    }
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: var(--neutral-700);
+    background: linear-gradient(to bottom, 
+        var(--neutral-50) 0%, 
+        var(--primary-50) 50%, 
+        var(--neutral-50) 100%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 背景メッシュグラデーション */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, var(--primary-100) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, var(--secondary-100) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, var(--accent-100) 0%, transparent 50%);
+    opacity: 0.4;
+    z-index: -1;
+    animation: meshMove 20s ease-in-out infinite;
+}
+
+@keyframes meshMove {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-20px, -20px) scale(1.1); }
+    66% { transform: translate(20px, -10px) scale(0.95); }
+}
+
+/* パーティクル背景 */
+.particle-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-400);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: particleFloat 15s linear infinite;
+}
+
+@keyframes particleFloat {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    to {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* グラスモーフィズムカード */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.15),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* ニューモーフィズムカード */
+.neumorphic-card {
+    background: linear-gradient(145deg, #ffffff, #f0f4f8);
+    box-shadow: 
+        20px 20px 60px rgba(189, 195, 199, 0.5),
+        -20px -20px 60px rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+}
+
+.neumorphic-card:hover {
+    box-shadow: 
+        inset 20px 20px 60px rgba(189, 195, 199, 0.5),
+        inset -20px -20px 60px rgba(255, 255, 255, 0.7);
+}
+
+/* プレミアムボタン */
+.btn-premium {
+    position: relative;
+    padding: 1rem 3rem;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all var(--transition-base);
+    box-shadow: 
+        0 4px 15px rgba(26, 153, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-premium::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-premium:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-premium:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 8px 25px rgba(26, 153, 255, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ホログラフィック効果 */
+.holographic {
+    background: linear-gradient(45deg, 
+        #ff0080, #ff8c00, #40e0d0, #ff0080);
+    background-size: 400% 400%;
+    animation: holographicShift 3s ease-in-out infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: brightness(1.2) contrast(1.1);
+}
+
+@keyframes holographicShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 3D変形カード */
+.card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform var(--transition-slow);
+}
+
+.card-3d:hover {
+    transform: rotateY(10deg) rotateX(-10deg) translateZ(50px);
+}
+
+.card-3d::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: var(--gradient-mesh);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    z-index: -1;
+    filter: blur(10px);
+}
+
+.card-3d:hover::before {
+    opacity: 1;
+}
+
+/* 液体モーフィング効果 */
+.liquid-button {
+    position: relative;
+    padding: 1rem 2.5rem;
+    background: var(--gradient-secondary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.liquid-button::before,
+.liquid-button::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: liquidMove 4s ease-in-out infinite;
+}
+
+.liquid-button::before {
+    top: -50%;
+    left: -10%;
+}
+
+.liquid-button::after {
+    bottom: -50%;
+    right: -10%;
+    animation-delay: 2s;
+}
+
+@keyframes liquidMove {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.2); }
+    66% { transform: translate(-20px, 20px) scale(0.8); }
+}
+
+/* プレミアムテキストエフェクト */
+.text-premium {
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg,
+        var(--primary-400) 0%,
+        var(--secondary-400) 25%,
+        var(--accent-400) 50%,
+        var(--primary-400) 75%,
+        var(--secondary-400) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: premiumGradient 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(26, 153, 255, 0.3));
+}
+
+@keyframes premiumGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* スクロールインジケーター */
+.scroll-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 9999;
+    transition: transform 0.1s linear;
+}
+
+/* マグネティックボタン */
+.magnetic-button {
+    position: relative;
+    display: inline-block;
+    padding: 1.2rem 3rem;
+    background: var(--gradient-accent);
+    color: white;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+/* グリッチエフェクト */
+.glitch {
+    position: relative;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch::before {
+    animation: glitch-1 0.5s infinite;
+    color: var(--primary-500);
+    z-index: -1;
+}
+
+.glitch::after {
+    animation: glitch-2 0.5s infinite;
+    color: var(--secondary-500);
+    z-index: -2;
+}
+
+@keyframes glitch-1 {
+    0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    20% { clip-path: inset(20% 0 30% 0); transform: translate(-2px, 2px); }
+    40% { clip-path: inset(50% 0 20% 0); transform: translate(2px, -2px); }
+    60% { clip-path: inset(10% 0 60% 0); transform: translate(-2px, 1px); }
+    80% { clip-path: inset(80% 0 5% 0); transform: translate(1px, -1px); }
+}
+
+@keyframes glitch-2 {
+    0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+    40% { clip-path: inset(20% 0 40% 0); transform: translate(-2px, 2px); }
+    60% { clip-path: inset(70% 0 15% 0); transform: translate(1px, -2px); }
+    80% { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+}
+
+/* フローティングラベル */
+.floating-label {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.floating-label input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--neutral-800);
+    font-size: 1rem;
+    transition: all var(--transition-base);
+}
+
+.floating-label input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 20px var(--glow-primary);
+}
+
+.floating-label label {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    color: var(--neutral-500);
+    pointer-events: none;
+    transition: all var(--transition-base);
+}
+
+.floating-label input:focus + label,
+.floating-label input:not(:placeholder-shown) + label {
+    top: -0.5rem;
+    left: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--primary-500);
+    background: white;
+    padding: 0 0.5rem;
+}
+
+/* マイクロインタラクション */
+.micro-interaction {
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.micro-interaction::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-100);
+    border-radius: inherit;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.5;
+    transition: all var(--transition-slow);
+}
+
+.micro-interaction:active::after {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+}
+
+/* プログレスリング */
+.progress-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+}
+
+.progress-ring svg {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    fill: none;
+    stroke: var(--neutral-200);
+    stroke-width: 8;
+}
+
+.progress-ring-value {
+    fill: none;
+    stroke: url(#gradient-progress);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    animation: progressAnimation 2s ease-out forwards;
+}
+
+@keyframes progressAnimation {
+    to {
+        stroke-dashoffset: 84.823; /* 75% progress */
+    }
+}
+
+/* スクロールスナップコンテナ */
+.scroll-snap-container {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+.scroll-snap-section {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* モーフィングシェイプ */
+.morphing-shape {
+    width: 400px;
+    height: 400px;
+    background: var(--gradient-mesh);
+    animation: morph 8s ease-in-out infinite;
+    filter: blur(0.5px);
+    opacity: 0.8;
+}
+
+@keyframes morph {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    25% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    50% { border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%; }
+    75% { border-radius: 60% 30% 70% 40% / 60% 40% 30% 70%; }
+}
+
+/* インタラクティブカード */
+.interactive-card {
+    position: relative;
+    background: var(--gradient-primary);
+    border-radius: 20px;
+    padding: 2rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-slow);
+}
+
+.interactive-card::before {
+    content: '';
+    position: absolute;
+    top: var(--mouse-y, 50%);
+    left: var(--mouse-x, 50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.interactive-card:hover::before {
+    opacity: 1;
+}
+
+/* タイプライターカーソル */
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--primary-500);
+    white-space: nowrap;
+    animation: 
+        typing 3.5s steps(40, end),
+        blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--primary-500); }
+}
+
+/* 究極のローディングアニメーション */
+.loader-ultimate {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.loader-ultimate::before,
+.loader-ultimate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--primary-500) 60deg,
+        transparent 120deg
+    );
+    animation: rotate 1.5s linear infinite;
+}
+
+.loader-ultimate::after {
+    inset: 10px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--secondary-500) 60deg,
+        transparent 120deg
+    );
+    animation-direction: reverse;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* ブラー背景のモーダル */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9998;
+    animation: fadeIn var(--transition-base);
+}
+
+.modal-content {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 3rem;
+    box-shadow: 0 25px 100px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideUpFade var(--transition-slow);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* パフォーマンス最適化 */
+.gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .text-premium {
+        font-size: 2.5rem;
+    }
+    
+    .morphing-shape {
+        width: 250px;
+        height: 250px;
+    }
+}
+
+/* アクセシビリティ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* プリント対応 */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+}
